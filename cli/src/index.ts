@@ -14,6 +14,7 @@ import { searchCommand } from "./commands/search-command.js";
 import { statsCommand } from "./commands/stats-command.js";
 import { statusCommand } from "./commands/status-command.js";
 import { syncCommand } from "./commands/sync-command.js";
+import { tagsCommand } from "./commands/tags-command.js";
 import { uninstallCommand } from "./commands/uninstall-command.js";
 import { APP_NAME, APP_VERSION } from "./utils/constants.js";
 
@@ -26,6 +27,7 @@ const main = defineCommand({
 	subCommands: {
 		list: listCommand,
 		categories: categoriesCommand,
+		tags: tagsCommand,
 		search: searchCommand,
 		info: infoCommand,
 		install: installCommand,

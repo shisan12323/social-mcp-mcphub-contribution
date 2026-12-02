@@ -1,6 +1,6 @@
 {
 	"name": "mcphub",
-	"version": "0.61.0",
+	"version": "0.62.0",
 	"description": "CLI for installing and managing MCP servers across AI clients",
 	"type": "module",
 	"bin": {

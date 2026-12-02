@@ -45,8 +45,9 @@ npx mcphub uninstall filesystem --dry-run --summary-only --json
 npx mcphub search database
 npx mcphub search postgres --category database --verified --json
 
-# Summarize registry categories
+# Summarize registry categories & tags
 npx mcphub categories --json
+npx mcphub tags --sort count --limit 10 --json
 
 # List all available servers (filter or sort by category, comma-separated tags/sources, exclude, verified, env-free, sort/order, or limit)
 npx mcphub list
@@ -115,6 +116,12 @@ npx mcphub categories --sort count --no-env --limit 5 --json
 npx mcphub categories --min-count 3 --exclude other --sort count --order asc
 npx mcphub categories --markdown -o categories.md
 npx mcphub categories --summary-only --json
+
+# Summarize registry tags with optional search, category filter, minimum size, exclusions, sorting, and limit
+npx mcphub tags --sort count --limit 15 --json
+npx mcphub tags -c security --min-count 2 --sort verified
+npx mcphub tags --markdown -o tags.md
+npx mcphub tags --summary-only --json
 
 # Machine-readable JSON, Markdown, or summary reports for scripts
 npx mcphub list --json
