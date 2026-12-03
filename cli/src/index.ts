@@ -14,6 +14,7 @@ import { infoCommand } from "./commands/info-command.js";
 import { installCommand } from "./commands/install-command.js";
 import { listCommand } from "./commands/list-command.js";
 import { searchCommand } from "./commands/search-command.js";
+import { sourcesCommand } from "./commands/sources-command.js";
 import { statsCommand } from "./commands/stats-command.js";
 import { statusCommand } from "./commands/status-command.js";
 import { syncCommand } from "./commands/sync-command.js";
@@ -34,6 +35,7 @@ const main = defineCommand({
 		clients: clientsCommand,
 		authors: authorsCommand,
 		transports: transportsCommand,
+		sources: sourcesCommand,
 		"env-vars": envVarsCommand,
 		tags: tagsCommand,
 		search: searchCommand,

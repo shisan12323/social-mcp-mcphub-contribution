@@ -112,6 +112,13 @@ import {
 	shouldFailEmptySearch,
 } from "../src/commands/search-command.js";
 import {
+	filterAndSortSources,
+	formatSourcesMarkdown,
+	parseSourceSort,
+	sourcesCommand,
+	summarizeSources,
+} from "../src/commands/sources-command.js";
+import {
 	computeHubStats,
 	formatStatsMarkdown,
 	statsCommand,
@@ -364,7 +371,7 @@ test("inspectClientStatus reports detected clients and configured server names",
 });
 
 test("constants expose updated version and tranhoangtu-it remote registry URL", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	assert.equal(
 		REGISTRY_REMOTE_URL,
 		"https://raw.githubusercontent.com/tranhoangtu-it/mcphub/main/registry/index.json",
@@ -1782,7 +1789,7 @@ test("exportClientConfigs and exportPortableMcpServers support excludeServers an
 		assert.equal(portable.serverCount, 1);
 		assert.deepEqual(Object.keys(portable.mcpServers), ["github"]);
 		assert.equal(isEmptyExport(0), true);
-		assert.equal(APP_VERSION, "0.66.0");
+		assert.equal(APP_VERSION, "0.67.0");
 	} finally {
 		if (prevHome === undefined) Reflect.deleteProperty(process.env, "HOME");
 		else process.env.HOME = prevHome;
@@ -2016,7 +2023,7 @@ test("filterServers supports exclude CSV across list and search cleanly", () => 
 		excluded.some((s) => s.name === firstTarget),
 		false,
 	);
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 });
 
 test("filterBundles supports exclude CSV and search query cleanly", () => {
@@ -2086,7 +2093,7 @@ test("filterBundles supports exclude CSV and search query cleanly", () => {
 });
 
 test("filterServers and sortServers support --order asc|desc across list and search cleanly", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const orderedSample = filterServers(
 		[
 			{
@@ -2134,7 +2141,7 @@ test("filterServers and sortServers support --order asc|desc across list and sea
 });
 
 test("filterDoctorReport supports onlyErrors to isolate error diagnostics cleanly", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const sample = {
 		checkedClients: 2,
 		detectedClients: 2,
@@ -2198,7 +2205,7 @@ test("hasImportedChanges and importCommand --exit-code detect import drift clean
 });
 
 test("security-auditor flags plaintext secrets, http endpoints, unpinned npx packages, broad roots, and exposes auditCommand", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	assert.equal(auditCommand.meta?.name, "audit");
 	assert.equal(auditCommand.args?.["fail-on"]?.type, "string");
 	assert.equal(parseAuditSeverity("HIGH"), "high");
@@ -2454,7 +2461,7 @@ test("v0.44.0 formatDoctorMarkdown renders client/server diagnostics and optiona
 });
 
 test("v0.46.0 summarizeClientStatus and formatStatusMarkdown render client status tables", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const entries = [
 		{
 			client: "claude-desktop" as const,
@@ -2495,7 +2502,7 @@ test("v0.46.0 summarizeClientStatus and formatStatusMarkdown render client statu
 });
 
 test("v0.46.0 formatDiffMarkdown and diffCommand support --markdown, -o/--output, and --summary-only", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const sample: ClientDiffReport = {
 		left: "cursor",
 		leftDisplayName: "Cursor",
@@ -2589,7 +2596,7 @@ test("v0.46.0 formatDiffMarkdown and diffCommand support --markdown, -o/--output
 });
 
 test("summarizeSyncReport, formatSyncMarkdown, and syncCommand support --markdown, -o/--output, and --summary-only", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const sample: SyncReport = {
 		from: "cursor",
 		sourceServerCount: 2,
@@ -2698,7 +2705,7 @@ test("summarizeSyncReport, formatSyncMarkdown, and syncCommand support --markdow
 });
 
 test("v0.48.0 summarizeAuditReport, formatAuditMarkdown, and auditCommand support --markdown, -o/--output, and --summary-only", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const sampleReport = {
 		checkedClients: 2,
 		detectedClients: 1,
@@ -2844,7 +2851,7 @@ test("v0.48.0 summarizeAuditReport, formatAuditMarkdown, and auditCommand suppor
 });
 
 test("summarizeExportSnapshot, formatExportMarkdown, and exportCommand support --markdown, -o/--output, and --summary-only", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const sampleSnapshot = {
 		schemaVersion: 1 as const,
 		exportedAt: "2026-12-01T00:00:00Z",
@@ -2979,7 +2986,7 @@ test("summarizeExportSnapshot, formatExportMarkdown, and exportCommand support -
 });
 
 test("summarizeImportReport, formatImportMarkdown, and importCommand support --markdown, -o/--output, and --summary-only", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	assert.equal(importCommand.args.markdown?.type, "boolean");
 	assert.equal(importCommand.args.output?.alias, "o");
 	assert.equal(importCommand.args["summary-only"]?.type, "boolean");
@@ -3126,7 +3133,7 @@ test("summarizeImportReport, formatImportMarkdown, and importCommand support --m
 });
 
 test("summarizeServerList, formatListMarkdown, and listCommand support --markdown, -o/--output, and --summary-only", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	assert.equal(listCommand.args.markdown?.type, "boolean");
 	assert.equal(listCommand.args.output?.alias, "o");
 	assert.equal(listCommand.args["summary-only"]?.type, "boolean");
@@ -3227,7 +3234,7 @@ test("summarizeServerList, formatListMarkdown, and listCommand support --markdow
 });
 
 test("formatSearchMarkdown and searchCommand support --markdown, -o/--output, and --summary-only", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	assert.equal(searchCommand.args.markdown?.type, "boolean");
 	assert.equal(searchCommand.args.output?.alias, "o");
 	assert.equal(searchCommand.args["summary-only"]?.type, "boolean");
@@ -3343,7 +3350,7 @@ test("formatSearchMarkdown and searchCommand support --markdown, -o/--output, an
 });
 
 test("formatCategoriesMarkdown and categoriesCommand support --markdown, -o/--output, and --summary-only", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	assert.equal(categoriesCommand.args.markdown?.type, "boolean");
 	assert.equal(categoriesCommand.args.output?.alias, "o");
 	assert.equal(categoriesCommand.args["summary-only"]?.type, "boolean");
@@ -3429,7 +3436,7 @@ test("formatCategoriesMarkdown and categoriesCommand support --markdown, -o/--ou
 });
 
 test("bundle list exposes --markdown, -o/--output, --summary-only, and formats Markdown (v0.54.0)", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const listSub = (bundleCommand.subCommands as Record<string, unknown>)?.list as {
 		args?: Record<string, { alias?: string; type?: string }>;
 		run?: (ctx: never) => Promise<void> | void;
@@ -3519,7 +3526,7 @@ test("bundle list exposes --markdown, -o/--output, --summary-only, and formats M
 });
 
 test("infoCommand supports --markdown, -o/--output, --summary-only, and lists phiguard/dicomguard (v0.56.0)", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const args = infoCommand.args as Record<string, { alias?: string }>;
 	assert.ok(args.markdown);
 	assert.ok(args.output);
@@ -3672,7 +3679,7 @@ test("installCommand supports --markdown, -o/--output, --summary-only helpers fo
 });
 
 test("uninstallCommand supports --markdown, -o/--output, --summary-only helpers for dry-run and live runs", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const args = uninstallCommand.args as Record<string, { alias?: string; type?: string }>;
 	assert.equal(args.markdown?.type, "boolean");
 	assert.equal(args.output?.alias, "o");
@@ -3755,7 +3762,7 @@ test("uninstallCommand supports --markdown, -o/--output, --summary-only helpers 
 });
 
 test("bundle install subcommand supports --markdown, -o/--output, --summary-only helpers for dry-run and live runs", () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const subCommands = bundleCommand.subCommands as Record<
 		string,
 		{ args?: Record<string, { alias?: string; type?: string }> }
@@ -3895,7 +3902,7 @@ test("v0.59.0 bundle show Markdown/summary formatting and CLI flags", async () =
 });
 
 test("v0.60.0 bundle export --markdown, --summary-only, CLI flags & updated clinical server cards", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 	const {
 		formatBundleExportMarkdown,
 		summarizeBundleExport,
@@ -3973,7 +3980,7 @@ test("v0.60.0 bundle export --markdown, --summary-only, CLI flags & updated clin
 });
 
 test("v0.61.0 stats command, Markdown/JSON summary, client & category filters, and clinical registry updates", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 
 	const statsArgs = statsCommand.args as Record<string, { alias?: string; type?: string }>;
 	assert.equal(statsArgs.category?.alias, "c");
@@ -4074,7 +4081,7 @@ test("v0.61.0 stats command, Markdown/JSON summary, client & category filters, a
 			bundles: fakeBundles,
 			clients: ["cursor", "claude-code"],
 		});
-		assert.equal(fullReport.summary.version, "0.66.0");
+		assert.equal(fullReport.summary.version, "0.67.0");
 		assert.equal(fullReport.summary.totalServers, 3);
 		assert.equal(fullReport.summary.verifiedServers, 2);
 		assert.equal(fullReport.summary.verifiedPct, 66.7);
@@ -4140,7 +4147,7 @@ test("v0.61.0 stats command, Markdown/JSON summary, client & category filters, a
 			);
 			assert.equal(resJson.status, 0);
 			const parsed = JSON.parse(resJson.stdout) as { version: string; totalServers: number };
-			assert.equal(parsed.version, "0.66.0");
+			assert.equal(parsed.version, "0.67.0");
 			assert.ok(parsed.totalServers > 0);
 
 			const resMd = spawnSync(
@@ -4179,7 +4186,7 @@ test("v0.61.0 stats command, Markdown/JSON summary, client & category filters, a
 });
 
 test("v0.62.0 tags command, tag aggregation/sorting/Markdown reports, and healthcare registry updates", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 
 	const tagsArgs = tagsCommand.args as Record<string, { alias?: string; type?: string }>;
 	assert.equal(tagsArgs.search?.alias, "q");
@@ -4335,7 +4342,7 @@ test("v0.62.0 tags command, tag aggregation/sorting/Markdown reports, and health
 });
 
 test("v0.63.0 clients command, client compatibility aggregation, and refreshed healthcare cards", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 
 	const clientsArgs = clientsCommand.args as Record<string, { alias?: string; type?: string }>;
 	assert.equal(clientsArgs.search?.alias, "q");
@@ -4440,7 +4447,7 @@ test("v0.63.0 clients command, client compatibility aggregation, and refreshed h
 	assert.match(phiCard.description, /MAF/);
 	assert.ok(phiCard.tags.includes("sam"));
 	assert.match(dicomCard.description, /Analyze 7\.5/);
-	assert.match(dicomCard.description, /23-tool/);
+	assert.match(dicomCard.description, /25-tool/);
 	assert.match(dicomCard.description, /MRtrix3/);
 	assert.ok(dicomCard.tags.includes("interfile"));
 
@@ -4505,7 +4512,7 @@ test("v0.63.0 clients command, client compatibility aggregation, and refreshed h
 });
 
 test("v0.64.0 authors command, author aggregation, filtering, and markdown/JSON output", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 
 	const authorsArgs = authorsCommand.args as Record<string, { alias?: string; type?: string }>;
 	assert.equal(authorsArgs.search?.alias, "q");
@@ -4652,7 +4659,7 @@ test("v0.64.0 authors command, author aggregation, filtering, and markdown/JSON 
 });
 
 test("v0.65.0 transports command, protocol resolution, filtering, and markdown/JSON output", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 
 	const transArgs = transportsCommand.args as Record<string, { alias?: string; type?: string }>;
 	assert.equal(transArgs.transport?.alias, "t");
@@ -4771,7 +4778,7 @@ test("v0.65.0 transports command, protocol resolution, filtering, and markdown/J
 });
 
 test("v0.66.0 env-vars command, placeholder aggregation, filtering, and markdown/JSON output", async () => {
-	assert.equal(APP_VERSION, "0.66.0");
+	assert.equal(APP_VERSION, "0.67.0");
 
 	const envArgs = envVarsCommand.args as Record<string, { alias?: string; type?: string }>;
 	assert.equal(envArgs.env?.alias, "e");
@@ -4900,6 +4907,138 @@ test("v0.66.0 env-vars command, placeholder aggregation, filtering, and markdown
 			const resConflict = spawnSync(
 				process.execPath,
 				[cliDist, "env-vars", "--json", "--markdown"],
+				{ encoding: "utf-8" },
+			);
+			assert.equal(resConflict.status, 1);
+		} finally {
+			fs.rmSync(tmpOut, { recursive: true, force: true });
+		}
+	}
+});
+
+test("v0.67.0 sources command, registry aggregation, filtering, healthcare metadata sync, and markdown/JSON output", async () => {
+	assert.equal(APP_VERSION, "0.67.0");
+	assert.equal(sourcesCommand.meta?.name, "sources");
+	assert.equal(parseSourceSort(undefined), "count");
+	assert.equal(parseSourceSort("verified"), "verified");
+	assert.equal(parseSourceSort("noenv"), "noenv");
+	assert.throws(() => parseSourceSort("unknown"));
+
+	const sampleServers: RegistryServer[] = [
+		{
+			name: "phiguard",
+			package: "phiguard",
+			source: "npm",
+			description: "PHI de-identification MCP",
+			category: "security",
+			tags: ["hipaa", "bioc"],
+			author: "tranhoangtu-it",
+			verified: true,
+			config: { command: "npx", args: ["-y", "phiguard", "mcp"] },
+		},
+		{
+			name: "biomcp",
+			package: "biomcp",
+			source: "pypi",
+			description: "Biomedical research MCP",
+			category: "research",
+			tags: ["pubmed"],
+			author: "a2",
+			verified: false,
+			config: { command: "uvx", args: ["biomcp"], env: { NCBI_API_KEY: "" } },
+		},
+		{
+			name: "remote-docs",
+			package: "remote-docs",
+			source: "remote",
+			description: "Remote docs MCP",
+			category: "docs",
+			tags: ["docs"],
+			author: "a3",
+			verified: true,
+			config: { type: "http", url: "https://mcp.example.com/sse" },
+		},
+	];
+
+	const summarized = summarizeSources(sampleServers);
+	assert.equal(summarized.length, 3);
+	const npmSummary = summarized.find((item) => item.source === "npm");
+	assert.ok(npmSummary);
+	assert.equal(npmSummary.total, 1);
+	assert.equal(npmSummary.verified, 1);
+	assert.equal(npmSummary.noEnv, 1);
+
+	const filtered = filterAndSortSources(summarized, {
+		verifiedOnly: true,
+		excludeSource: "remote",
+		sort: "name",
+		order: "asc",
+	});
+	assert.deepEqual(
+		filtered.map((item) => item.source),
+		["npm"],
+	);
+
+	const mdFull = formatSourcesMarkdown(summarized);
+	assert.match(mdFull, /## MCPHub Registry Sources/);
+	assert.match(mdFull, /\| `npm` \| `1` \| `1` \| `1` \| security \|/);
+
+	const mdSummary = formatSourcesMarkdown(summarized, { summaryOnly: true });
+	assert.match(mdSummary, /\*\*Sources:\*\* `3`/);
+	assert.doesNotMatch(mdSummary, /\| Source \|/);
+
+	const phiCard = findServer("phiguard");
+	const dicomCard = findServer("dicomguard");
+	assert.ok(phiCard);
+	assert.ok(dicomCard);
+	assert.match(phiCard.description, /mzTab/);
+	assert.match(phiCard.description, /BioC/);
+	assert.match(dicomCard.description, /25-tool/);
+	assert.match(dicomCard.description, /RDA/);
+
+	const { spawnSync } = await import("node:child_process");
+	const cliDist = path.resolve(import.meta.dirname, "..", "dist", "index.cjs");
+	if (fs.existsSync(cliDist)) {
+		const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), "mcphub-sources-"));
+		const outMd = path.join(tmpOut, "sources.md");
+		try {
+			const resJson = spawnSync(process.execPath, [cliDist, "sources", "--verified", "--json"], {
+				encoding: "utf-8",
+			});
+			assert.equal(resJson.status, 0);
+			const parsed = JSON.parse(resJson.stdout) as {
+				totalSources: number;
+				totalEntries: number;
+				totalVerified: number;
+				sources: Array<{ source: string; total: number; verified: number }>;
+			};
+			assert.ok(parsed.totalSources >= 1);
+			assert.ok(parsed.totalVerified >= 1);
+			assert.ok(parsed.sources.every((item) => item.verified > 0));
+
+			const resSummaryJson = spawnSync(
+				process.execPath,
+				[cliDist, "sources", "--summary-only", "--json"],
+				{ encoding: "utf-8" },
+			);
+			assert.equal(resSummaryJson.status, 0);
+			const parsedSummary = JSON.parse(resSummaryJson.stdout) as {
+				totalSources: number;
+				sources?: unknown;
+			};
+			assert.ok(parsedSummary.totalSources >= 1);
+			assert.equal(parsedSummary.sources, undefined);
+
+			const resMd = spawnSync(process.execPath, [cliDist, "sources", "--markdown", "-o", outMd], {
+				encoding: "utf-8",
+			});
+			assert.equal(resMd.status, 0);
+			assert.ok(fs.existsSync(outMd));
+			assert.match(fs.readFileSync(outMd, "utf-8"), /## MCPHub Registry Sources/);
+
+			const resConflict = spawnSync(
+				process.execPath,
+				[cliDist, "sources", "--json", "--markdown"],
 				{ encoding: "utf-8" },
 			);
 			assert.equal(resConflict.status, 1);

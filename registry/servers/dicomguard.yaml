@@ -1,7 +1,7 @@
 name: dicomguard
 package: "dicomguard"
 source: npm
-description: "Offline 23-tool imaging de-identifier MCP server for DICOM, DICOMDIR, NIfTI, Analyze 7.5, AFNI, Interfile, PAR-REC, MRtrix3, NRRD, MGH, GIfTI, EDF+, BrainVision, WFDB, OME-XML & SVS"
+description: "Offline 25-tool imaging de-identifier MCP server for DICOM, DICOMDIR, NIfTI, Analyze 7.5, AFNI, Interfile, PAR-REC, MRtrix3, FDF, RDA, NRRD, MGH, GIfTI, EDF+, BrainVision, WFDB, OME-XML & SVS"
 category: security
 tags: [dicom, dicomdir, nifti, afni, interfile, nrrd, svs, wfdb, radiology, hipaa]
 author: tranhoangtu-it
