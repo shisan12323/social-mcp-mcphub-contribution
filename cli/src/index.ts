@@ -12,6 +12,7 @@ import { exportCommand } from "./commands/export-command.js";
 import { importCommand } from "./commands/import-command.js";
 import { infoCommand } from "./commands/info-command.js";
 import { installCommand } from "./commands/install-command.js";
+import { linksCommand } from "./commands/links-command.js";
 import { listCommand } from "./commands/list-command.js";
 import { searchCommand } from "./commands/search-command.js";
 import { sourcesCommand } from "./commands/sources-command.js";
@@ -36,6 +37,7 @@ const main = defineCommand({
 		authors: authorsCommand,
 		transports: transportsCommand,
 		sources: sourcesCommand,
+		links: linksCommand,
 		"env-vars": envVarsCommand,
 		tags: tagsCommand,
 		search: searchCommand,

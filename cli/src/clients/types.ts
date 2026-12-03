@@ -34,6 +34,7 @@ export interface RegistryServer {
 	links?: {
 		repo?: string;
 		docs?: string;
+		homepage?: string;
 	};
 }
 
