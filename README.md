@@ -45,10 +45,11 @@ npx mcphub uninstall filesystem --dry-run --summary-only --json
 npx mcphub search database
 npx mcphub search postgres --category database --verified --json
 
-# Summarize registry categories, tags, authors & supported AI clients
+# Summarize registry categories, tags, authors, transports & supported AI clients
 npx mcphub categories --json
 npx mcphub tags --sort count --limit 10 --json
 npx mcphub authors --sort count --limit 10 --json
+npx mcphub transports --sort count --json
 npx mcphub clients --sort configured --json
 
 # List all available servers (filter or sort by category, comma-separated tags/sources, exclude, verified, env-free, sort/order, or limit)

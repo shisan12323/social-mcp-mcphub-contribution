@@ -429,7 +429,7 @@ const AUDIT_SARIF_RULES: Array<{
 /**
  * Formats a security AuditReport as SARIF 2.1.0 JSON for GitHub Code Scanning.
  */
-export function formatAuditSarif(report: AuditReport, version = "0.64.0"): Record<string, unknown> {
+export function formatAuditSarif(report: AuditReport, version = "0.65.0"): Record<string, unknown> {
 	const results: Array<Record<string, unknown>> = [];
 
 	for (const clientSummary of report.clients) {
