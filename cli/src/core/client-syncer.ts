@@ -59,7 +59,9 @@ export function syncClientServers(options: SyncOptions): SyncReport {
 		(options.excludeServers ?? []).map((name) => name.trim().toLowerCase()).filter(Boolean),
 	);
 	const sourceNames = Object.keys(sourceServers)
-		.filter((name) => (allowList ? allowList.has(name) : true) && !excludeSet.has(name.toLowerCase()))
+		.filter(
+			(name) => (allowList ? allowList.has(name) : true) && !excludeSet.has(name.toLowerCase()),
+		)
 		.sort();
 
 	const targetTypes: ClientType[] = options.to

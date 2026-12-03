@@ -22,7 +22,9 @@ interface ServerData {
 async function checkNpmPackage(pkg: string): Promise<boolean> {
 	try {
 		// Use GET with Accept header — npm registry may reject HEAD for scoped packages
-		const encoded = pkg.startsWith("@") ? `@${encodeURIComponent(pkg.slice(1))}` : encodeURIComponent(pkg);
+		const encoded = pkg.startsWith("@")
+			? `@${encodeURIComponent(pkg.slice(1))}`
+			: encodeURIComponent(pkg);
 		const res = await fetch(`https://registry.npmjs.org/${encoded}`, {
 			headers: { Accept: "application/vnd.npm.install-v1+json" },
 		});

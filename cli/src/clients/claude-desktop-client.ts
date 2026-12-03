@@ -8,17 +8,17 @@ import type { ClientType } from "./types.js";
  * Root key: mcpServers
  */
 export class ClaudeDesktopClient extends BaseClientHandler {
-  readonly type: ClientType = "claude-desktop";
-  readonly displayName = "Claude Desktop";
+	readonly type: ClientType = "claude-desktop";
+	readonly displayName = "Claude Desktop";
 
-  protected getConfigPath(): string {
-    const appData =
-      process.env["APPDATA"] ||
-      path.join(process.env["HOME"] ?? "~", "Library", "Application Support");
-    return path.join(appData, "Claude", "claude_desktop_config.json");
-  }
+	protected getConfigPath(): string {
+		const appData =
+			process.env["APPDATA"] ||
+			path.join(process.env["HOME"] ?? "~", "Library", "Application Support");
+		return path.join(appData, "Claude", "claude_desktop_config.json");
+	}
 
-  protected getRootKey(): string {
-    return "mcpServers";
-  }
+	protected getRootKey(): string {
+		return "mcpServers";
+	}
 }

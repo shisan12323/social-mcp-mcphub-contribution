@@ -7,6 +7,7 @@ import { categoriesCommand } from "./commands/categories-command.js";
 import { clientsCommand } from "./commands/clients-command.js";
 import { diffCommand } from "./commands/diff-command.js";
 import { doctorCommand } from "./commands/doctor-command.js";
+import { envVarsCommand } from "./commands/env-vars-command.js";
 import { exportCommand } from "./commands/export-command.js";
 import { importCommand } from "./commands/import-command.js";
 import { infoCommand } from "./commands/info-command.js";
@@ -33,6 +34,7 @@ const main = defineCommand({
 		clients: clientsCommand,
 		authors: authorsCommand,
 		transports: transportsCommand,
+		"env-vars": envVarsCommand,
 		tags: tagsCommand,
 		search: searchCommand,
 		info: infoCommand,

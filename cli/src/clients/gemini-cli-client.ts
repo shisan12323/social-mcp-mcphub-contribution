@@ -8,15 +8,15 @@ import type { ClientType } from "./types.js";
  * Root key: mcpServers
  */
 export class GeminiCliClient extends BaseClientHandler {
-  readonly type: ClientType = "gemini-cli";
-  readonly displayName = "Gemini CLI";
+	readonly type: ClientType = "gemini-cli";
+	readonly displayName = "Gemini CLI";
 
-  protected getConfigPath(): string {
-    const home = process.env["HOME"] || process.env["USERPROFILE"] || "~";
-    return path.join(home, ".gemini", "settings.json");
-  }
+	protected getConfigPath(): string {
+		const home = process.env["HOME"] || process.env["USERPROFILE"] || "~";
+		return path.join(home, ".gemini", "settings.json");
+	}
 
-  protected getRootKey(): string {
-    return "mcpServers";
-  }
+	protected getRootKey(): string {
+		return "mcpServers";
+	}
 }

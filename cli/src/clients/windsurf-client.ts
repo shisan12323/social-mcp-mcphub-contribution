@@ -8,15 +8,15 @@ import type { ClientType } from "./types.js";
  * Root key: mcpServers
  */
 export class WindsurfClient extends BaseClientHandler {
-  readonly type: ClientType = "windsurf";
-  readonly displayName = "Windsurf";
+	readonly type: ClientType = "windsurf";
+	readonly displayName = "Windsurf";
 
-  protected getConfigPath(): string {
-    const home = process.env["HOME"] || process.env["USERPROFILE"] || "~";
-    return path.join(home, ".windsurf", "mcp.json");
-  }
+	protected getConfigPath(): string {
+		const home = process.env["HOME"] || process.env["USERPROFILE"] || "~";
+		return path.join(home, ".windsurf", "mcp.json");
+	}
 
-  protected getRootKey(): string {
-    return "mcpServers";
-  }
+	protected getRootKey(): string {
+		return "mcpServers";
+	}
 }

@@ -8,16 +8,16 @@ import type { ClientType } from "./types.js";
  * Root key: servers (NOT mcpServers — VS Code uses different key)
  */
 export class VSCodeClient extends BaseClientHandler {
-  readonly type: ClientType = "vscode";
-  readonly displayName = "VS Code";
+	readonly type: ClientType = "vscode";
+	readonly displayName = "VS Code";
 
-  protected getConfigPath(): string {
-    const home = process.env["HOME"] || process.env["USERPROFILE"] || "~";
-    return path.join(home, ".vscode", "mcp.json");
-  }
+	protected getConfigPath(): string {
+		const home = process.env["HOME"] || process.env["USERPROFILE"] || "~";
+		return path.join(home, ".vscode", "mcp.json");
+	}
 
-  protected getRootKey(): string {
-    // VS Code uses "servers", not "mcpServers"
-    return "servers";
-  }
+	protected getRootKey(): string {
+		// VS Code uses "servers", not "mcpServers"
+		return "servers";
+	}
 }

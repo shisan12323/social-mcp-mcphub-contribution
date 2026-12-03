@@ -10,8 +10,7 @@
  * and resolves server configs for mcpman to install.
  */
 
-const REGISTRY_URL =
-	"https://raw.githubusercontent.com/user/mcphub/main/registry/index.json";
+const REGISTRY_URL = "https://raw.githubusercontent.com/user/mcphub/main/registry/index.json";
 
 interface ServerMetadata {
 	name: string;

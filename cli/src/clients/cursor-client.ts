@@ -8,24 +8,15 @@ import type { ClientType } from "./types.js";
  * Root key: mcpServers
  */
 export class CursorClient extends BaseClientHandler {
-  readonly type: ClientType = "cursor";
-  readonly displayName = "Cursor";
+	readonly type: ClientType = "cursor";
+	readonly displayName = "Cursor";
 
-  protected getConfigPath(): string {
-    const appData =
-      process.env["APPDATA"] ||
-      path.join(process.env["HOME"] ?? "~", ".config");
-    return path.join(
-      appData,
-      "Cursor",
-      "User",
-      "globalStorage",
-      "cursor.mcp",
-      "mcp.json"
-    );
-  }
+	protected getConfigPath(): string {
+		const appData = process.env["APPDATA"] || path.join(process.env["HOME"] ?? "~", ".config");
+		return path.join(appData, "Cursor", "User", "globalStorage", "cursor.mcp", "mcp.json");
+	}
 
-  protected getRootKey(): string {
-    return "mcpServers";
-  }
+	protected getRootKey(): string {
+		return "mcpServers";
+	}
 }
