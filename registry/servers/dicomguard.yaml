@@ -1,9 +1,9 @@
 name: dicomguard
 package: "dicomguard"
 source: npm
-description: "Offline DICOM Part 10, DICOMDIR, DICOMweb, SR, NIfTI, NRRD, MetaImage, FreeSurfer, GIfTI, EDF/EDF+, SVS & BIDS 15-tool de-identifier MCP server"
+description: "Offline DICOM Part 10, DICOMDIR, DICOMweb, SR, NIfTI, NRRD, MetaImage, FreeSurfer, GIfTI, EDF/EDF+, BrainVision, PhysioNet WFDB, SVS & BIDS 17-tool de-identifier MCP server"
 category: security
-tags: [dicom, dicomdir, nifti, nrrd, svs, gifti, edf, medical-imaging, radiology, hipaa]
+tags: [dicom, dicomdir, nifti, nrrd, svs, gifti, edf, wfdb, radiology, hipaa]
 author: tranhoangtu-it
 verified: true
 config:
