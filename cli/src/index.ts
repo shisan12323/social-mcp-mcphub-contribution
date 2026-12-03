@@ -5,6 +5,7 @@ import { authorsCommand } from "./commands/authors-command.js";
 import { bundleCommand } from "./commands/bundle-command.js";
 import { categoriesCommand } from "./commands/categories-command.js";
 import { clientsCommand } from "./commands/clients-command.js";
+import { coverageCommand } from "./commands/coverage-command.js";
 import { diffCommand } from "./commands/diff-command.js";
 import { doctorCommand } from "./commands/doctor-command.js";
 import { envVarsCommand } from "./commands/env-vars-command.js";
@@ -42,6 +43,7 @@ const main = defineCommand({
 		links: linksCommand,
 		packages: packagesCommand,
 		health: healthCommand,
+		coverage: coverageCommand,
 		"env-vars": envVarsCommand,
 		tags: tagsCommand,
 		search: searchCommand,
