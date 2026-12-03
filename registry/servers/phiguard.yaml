@@ -1,7 +1,7 @@
 name: phiguard
 package: "phiguard"
 source: npm
-description: "Offline PHI de-identification MCP for FHIR R4/R5, HL7v2, C-CDA, ATNA, Beacon v2, EDIFACT, MAF, mzTab, mzid, BioC, GFF3, i2b2, SDRF, X12, ASTM, CDISC Dataset-JSON, REDCap, VCF/PED/SAM & OMOP"
+description: "Offline PHI de-identification MCP: FHIR R4/R5, HL7v2, C-CDA, ATNA, Beacon v2, EDIFACT, MAF, mzTab, mzid, mzML, PepXML, BioC, GFF3, i2b2, SDRF, X12, ASTM, CDISC, REDCap, VCF/PED/SAM & OMOP"
 category: security
 tags: [healthcare, hipaa, phi, fhir, hl7v2, atna, beacon, vcf, ped, sam]
 author: tranhoangtu-it

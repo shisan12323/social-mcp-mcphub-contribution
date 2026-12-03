@@ -9,6 +9,7 @@ import { diffCommand } from "./commands/diff-command.js";
 import { doctorCommand } from "./commands/doctor-command.js";
 import { envVarsCommand } from "./commands/env-vars-command.js";
 import { exportCommand } from "./commands/export-command.js";
+import { healthCommand } from "./commands/health-command.js";
 import { importCommand } from "./commands/import-command.js";
 import { infoCommand } from "./commands/info-command.js";
 import { installCommand } from "./commands/install-command.js";
@@ -40,6 +41,7 @@ const main = defineCommand({
 		sources: sourcesCommand,
 		links: linksCommand,
 		packages: packagesCommand,
+		health: healthCommand,
 		"env-vars": envVarsCommand,
 		tags: tagsCommand,
 		search: searchCommand,

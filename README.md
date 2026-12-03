@@ -53,6 +53,7 @@ npx mcphub transports --sort count --json
 npx mcphub sources --sort count --json
 npx mcphub links --sort count --json
 npx mcphub packages --sort count --json
+npx mcphub health --sort score --json
 npx mcphub env-vars --required-only --sort count --json
 npx mcphub clients --sort configured --json
 
